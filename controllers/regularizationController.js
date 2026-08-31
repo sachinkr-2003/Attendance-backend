@@ -1,0 +1,5 @@
+const Regularization = require('../models/Regularization');
+exports.createRegularization = async (req, res) => { try { const r = new Regularization(req.body); r.status = 'Pending'; await r.save(); res.status(201).json(r); } catch (err) { res.status(500).json({error: err.message}); } };
+exports.getAllRegularizations = async (req, res) => { try { res.json(await Regularization.find()); } catch (err) { res.status(500).json({error: err.message}); } };
+exports.approveRegularization = async (req, res) => { try { const r = await Regularization.findByIdAndUpdate(req.params.id, {status: 'Approved'}, {new: true}); res.json(r); } catch (err) { res.status(500).json({error: err.message}); } };
+exports.rejectRegularization = async (req, res) => { try { const r = await Regularization.findByIdAndUpdate(req.params.id, {status: 'Rejected'}, {new: true}); res.json(r); } catch (err) { res.status(500).json({error: err.message}); } };

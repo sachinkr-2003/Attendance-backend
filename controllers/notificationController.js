@@ -1,0 +1,4 @@
+const Notification = require('../models/Notification');
+exports.sendNotification = async (req, res) => { try { const n = new Notification(req.body); await n.save(); res.json(n); } catch (err) { res.status(500).json({error: err.message}); } };
+exports.myNotifications = async (req, res) => { try { res.json(await Notification.find({ userId: req.user? req.user.id : null })); } catch (err) { res.status(500).json({error: err.message}); } };
+exports.markAsRead = async (req, res) => { try { await Notification.findByIdAndUpdate(req.params.id, {read: true}); res.json({message: "Marked as read"}); } catch (err) { res.status(500).json({error: err.message}); } };

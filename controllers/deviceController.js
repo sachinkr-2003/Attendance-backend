@@ -1,0 +1,5 @@
+const Device = require('../models/Device');
+exports.bindDevice = async (req, res) => { try { const d = new Device(req.body); d.status = 'Pending'; await d.save(); res.json(d); } catch (err) { res.status(500).json({error: err.message}); } };
+exports.getAllDevices = async (req, res) => { try { res.json(await Device.find()); } catch (err) { res.status(500).json({error: err.message}); } };
+exports.approveDevice = async (req, res) => { try { const d = await Device.findByIdAndUpdate(req.params.id, {status: 'Approved'}, {new: true}); res.json(d); } catch (err) { res.status(500).json({error: err.message}); } };
+exports.blockDevice = async (req, res) => { try { const d = await Device.findByIdAndUpdate(req.params.id, {status: 'Blocked'}, {new: true}); res.json(d); } catch (err) { res.status(500).json({error: err.message}); } };
